@@ -380,6 +380,101 @@ body.w-drag-active, body.w-drag-active *{cursor:grabbing !important;user-select:
 .w-ops button:disabled{opacity:.3;cursor:default;}
 .w-ops button.del{background:var(--red-bg);color:var(--red);}
 .w-ops button.today{width:auto;padding:0 8px;font-size:11.5px;background:var(--green-bg);color:var(--green);font-weight:600;}
+/* 파쇄 부품 교환 주기표 */
+.pc-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;}
+.pc-toolbar select{padding:6px 8px;font-size:13px;}
+.pc-legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11.5px;color:var(--sub);margin-left:auto;align-items:center;}
+.pc-legend span{display:inline-flex;align-items:center;gap:5px;}
+.pc-legend i{width:12px;height:12px;border-radius:3px;display:inline-block;border:1px solid rgba(0,0,0,.12);}
+.pc-alert{border-radius:12px;padding:10px 14px;margin-bottom:12px;background:#FFF7E6;border:1px solid #F3D9A4;font-size:13px;}
+.pc-alert.ok{background:var(--green-bg);border-color:#BFE5C8;color:var(--green);}
+.pc-alert.info{background:#F2F2F5;border-color:var(--border);color:var(--sub);}
+.pc-alert-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+.pc-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:10px;}
+.pc-card{border:1px solid var(--border);border-radius:14px;padding:12px 14px;background:#fff;min-width:0;}
+.pc-card.lv-1{border-color:#F1D46B;background:#FFFCEB;}
+.pc-card.lv-2{border-color:#F3B57A;background:#FFF5EB;}
+.pc-card.lv-3{border-color:#F2A3AA;background:#FFF1F2;}
+.pc-c-top{display:flex;justify-content:space-between;align-items:center;gap:6px;}
+.pc-c-name{font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;min-width:0;}
+.pc-c-name i{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none;border:1px solid rgba(0,0,0,.15);}
+.pc-c-val{font-size:22px;font-weight:700;margin:6px 0 4px;letter-spacing:-.3px;}
+.pc-c-val small{font-size:12px;color:var(--sub);font-weight:500;}
+.pc-bar{height:7px;background:#EEF0F3;border-radius:5px;overflow:hidden;margin-bottom:6px;}
+.pc-bar i{display:block;height:100%;background:var(--green);border-radius:5px;}
+.pc-card.lv-1 .pc-bar i{background:#E0B400;} .pc-card.lv-2 .pc-bar i{background:#F08A24;} .pc-card.lv-3 .pc-bar i{background:var(--red);}
+.pc-c-msg{font-size:12.5px;font-weight:600;margin-bottom:4px;}
+.pc-card.lv-1 .pc-c-msg{color:#9A7700;} .pc-card.lv-2 .pc-c-msg{color:#C25E00;} .pc-card.lv-3 .pc-c-msg{color:var(--red);} .pc-card.lv-ok .pc-c-msg{color:var(--green);} .pc-card.lv-none .pc-c-msg{color:var(--sub);font-weight:500;}
+.pc-c-sub{font-size:11.5px;color:var(--sub);line-height:1.55;}
+.pc-c-sub.warn{color:#C25E00;}
+.pc-c-std{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--sub);margin-top:8px;padding-top:8px;border-top:1px dashed #EEF0F3;}
+.pc-c-std input{flex:1;min-width:0;padding:4px 8px;font-size:12.5px;text-align:right;}
+.pc-badge{display:inline-block;font-size:11.5px;font-weight:700;border-radius:7px;padding:2px 8px;white-space:nowrap;}
+.pc-badge.lv-ok{background:var(--green-bg);color:var(--green);}
+.pc-badge.lv-1{background:#FFF0B3;color:#8A6A00;}
+.pc-badge.lv-2{background:#FFE0C2;color:#B35400;}
+.pc-badge.lv-3{background:var(--red-bg);color:var(--red);}
+.pc-badge.lv-none{background:#F2F2F5;color:#8E8E93;}
+.pc-wrap{overflow:auto;max-height:72vh;border:1px solid #9A9AA0;border-radius:10px;}
+table.pc-table{border-collapse:separate;border-spacing:0;width:100%;min-width:980px;table-layout:fixed;font-size:12px;font-variant-numeric:tabular-nums;}
+table.pc-table th, table.pc-table td{border-right:1px solid #D5D5DA;border-bottom:1px dotted #C9C9CE;padding:0 5px;height:26px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle;line-height:1.2;}
+table.pc-table thead{position:sticky;top:0;z-index:5;}
+table.pc-table thead th, table.pc-table thead td{background:#fff;border-bottom:1px solid #8E8E93;}
+table.pc-table .pc-gh{text-align:center;font-weight:700;color:#111;height:auto;padding:5px 4px;line-height:1.25;border-right:1px solid #8E8E93;}
+table.pc-table .pc-sh{text-align:center;font-weight:600;color:#111;font-size:11.5px;height:30px;}
+table.pc-table .pc-prod{background:#fff;}
+table.pc-table .pc-last{display:block;font-size:10.5px;font-weight:600;color:#1E6B1E;line-height:1.2;}
+table.pc-table .pc-model{display:block;font-size:10px;font-weight:500;opacity:.75;line-height:1.1;}
+table.pc-table .pc-date-h{text-align:center;font-weight:700;}
+table.pc-table .pc-lbl{text-align:center;font-weight:700;color:#111;}
+table.pc-table .pc-hint{font-weight:500;font-size:10.5px;color:var(--sub);margin-left:4px;}
+table.pc-table tr.pc-stat td{font-weight:700;color:#111;}
+table.pc-table tr.pc-avg td, table.pc-table tr.pc-avg th{background:#FFFBEA;}
+table.pc-table tr.pc-carry td, table.pc-table tr.pc-carry th{background:#F7B581 !important;border-bottom:2px solid #6E6E73;}
+table.pc-table th.pc-edit-h{background:#DCEBFF !important;color:#0B4FA8;}
+table.pc-table .pc-edit-chip{display:block;font-size:10px;font-weight:600;color:#0B66D6;line-height:1.2;}
+table.pc-table tbody td.pc-edit{background:#EEF5FF;padding:2px 3px !important;}
+table.pc-table tbody td.pc-edit .pc-in{background:#fff;border:1px solid #A9C8F0;border-radius:6px;height:21px;padding:0 5px;}
+table.pc-table tbody td.pc-edit .pc-in:hover{border-color:#5B9BE8;background:#fff;}
+table.pc-table tbody td.pc-edit .pc-in:focus{border-color:var(--amber);outline:2px solid rgba(0,113,227,.25);}
+table.pc-table tbody td.pc-edit .pc-in::placeholder{color:#B8CBE3;font-size:11px;}
+table.pc-table tbody td .pc-set{border:1px dashed #D5D5DA;border-radius:6px;height:21px;}
+table.pc-table tr.pc-today td.pc-edit{background:#DCEBFF;}
+table.pc-table tr.pc-carry td.pc-cl{text-align:center;font-weight:700;color:#111;}
+table.pc-table tr.pc-carry .pc-in{background:rgba(255,255,255,.55);font-weight:600;}
+table.pc-table td.pc-month{text-align:center;font-weight:700;font-size:14px;background:#fff;vertical-align:middle;border-bottom:2px solid #6E6E73;}
+table.pc-table tr.pc-mstart td{border-top:2px solid #6E6E73;}
+table.pc-table td.pc-day{text-align:center;color:#3A3A3C;}
+table.pc-table td.pc-day.sun{color:var(--red);font-weight:600;} table.pc-table td.pc-day.sat{color:#0066CC;}
+table.pc-table td.pc-tot{color:#3A3A3C;}
+table.pc-table .pc-in{width:100%;height:22px;margin:0;display:block;border:none;background:transparent;text-align:right;font-size:12px;padding:0 2px;line-height:22px;border-radius:5px;font-family:inherit;font-variant-numeric:tabular-nums;}
+table.pc-table .pc-in:hover{background:#F2F6FF;} table.pc-table .pc-in:focus{background:#fff;outline:2px solid var(--amber);}
+table.pc-table .pc-in::placeholder{color:#C7C7CC;}
+table.pc-table .pc-set{text-align:center;}
+table.pc-table td.pc-v{cursor:pointer;position:relative;}
+table.pc-table tbody td:has(.pc-in){padding:0 2px;}
+table.pc-table td.pc-v:hover{box-shadow:inset 0 0 0 2px #8AB4F8;}
+table.pc-table td.pc-v.t1{background:#FFF8D9;} table.pc-table td.pc-v.t2{background:#FFE7CF;} table.pc-table td.pc-v.t3{background:#FFD9DC;color:#B3261E;}
+table.pc-table td.pc-v.ev{background:#FFF200 !important;color:#111;font-weight:700;}
+table.pc-table .pc-evline{float:left;display:inline-flex;gap:3px;align-items:center;max-width:60%;overflow:hidden;}
+table.pc-table .pc-tag{font-size:10px;font-weight:700;background:#111;color:#FFF200;border-radius:4px;padding:0 4px;line-height:15px;}
+table.pc-table .pc-note{font-size:10.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;}
+table.pc-table tr.pc-today td{background:#EAF3FF;}
+table.pc-table tr.pc-today td.pc-day{font-weight:800;color:var(--amber);}
+table.pc-table tfoot td, table.pc-table tfoot th{position:sticky;bottom:0;background:#F2F2F5;font-weight:700;border-top:2px solid #6E6E73;z-index:4;}
+table.pc-table td.pc-rep{text-align:center;color:#3A3A3C;font-size:11.5px;}
+table.pc-table td.pc-num{text-align:right;}
+table.pc-table td:first-child, table.pc-table th:first-child{border-left:none;}
+.pc-modal{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:center;justify-content:center;z-index:1000;padding:16px;}
+.pc-modal.show{display:flex;}
+.pc-modal-box{background:#fff;border-radius:16px;padding:18px 20px;width:100%;max-width:380px;box-shadow:0 20px 50px rgba(0,0,0,.25);}
+.pc-modal-box h4{margin:0 0 4px;font-size:15px;}
+.pc-modal-box .sub{font-size:12px;color:var(--sub);margin-bottom:12px;}
+.pc-opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer;font-size:13px;}
+.pc-opt:has(input:checked){border-color:var(--amber);background:#F2F7FF;}
+.pc-opt small{display:block;color:var(--sub);font-size:11.5px;margin-top:2px;}
+.pc-modal-box input[type=text]{width:100%;padding:8px 10px;font-size:13px;margin:4px 0 14px;}
+.pc-modal-btns{display:flex;gap:8px;justify-content:flex-end;}
 .cone-chart-box{position:relative;height:280px;}
 
 /* ===== 통합 검색 ===== */
@@ -548,6 +643,7 @@ select.color-pick{padding:6px;}
       <div class="tab" data-tab="spareparts">🔩 예비품 관리</div>
       <div class="tab" data-tab="equipment">⚙️ 설비 관리</div>
       <div class="tab" data-tab="cone" id="tabCone">🎯 콘 세팅</div>
+      <div class="tab" data-tab="parts" id="tabParts">🔁 파쇄 부품 교환 주기표</div>
       <div class="tab" data-tab="winter" id="tabWinter">❄️ 동계 대비</div>
     </nav>
   </div>
@@ -1002,6 +1098,63 @@ select.color-pick{padding:6px;}
           </tr></thead>
           <tbody id="gpTableBody"></tbody>
         </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 파쇄 부품 교환 주기표 (파쇄 전용, 연도별) ===================== -->
+  <section class="view" id="view-parts">
+    <h2 class="section-title">파쇄 부품 교환 주기표</h2>
+    <p class="section-sub">날짜별 생산 실적을 입력하면 부품마다 <b>마지막 교체 이후 누적 생산량</b>이 자동 계산됩니다. 부품 칸을 누르면 그날을 <b style="background:#FFF200;padding:0 3px;border-radius:3px;">교체일</b>로 표시할 수 있고, 그 다음부터 누적이 0에서 다시 시작합니다.</p>
+    <div class="panel">
+      <div class="panel-head"><h3>교체 시기 현황</h3><span class="hint" id="pcRateHint"></span></div>
+      <div id="pcAlert"></div>
+      <div class="pc-cards" id="pcCards"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h3>교환 주기표</h3><span class="hint">최대·최소·평균 = 지금까지 교체했을 때의 누적 생산량(부품 수명)</span></div>
+      <div class="pc-toolbar">
+        <select id="pcYearSel"></select>
+        <button type="button" class="btn btn-ghost btn-sm" id="pcAddYearBtn">＋ 새 연도</button>
+        <select id="pcMonthSel">
+          <option value="all">전체 월</option>
+          <option value="1">1월</option><option value="2">2월</option><option value="3">3월</option><option value="4">4월</option>
+          <option value="5">5월</option><option value="6">6월</option><option value="7">7월</option><option value="8">8월</option>
+          <option value="9">9월</option><option value="10">10월</option><option value="11">11월</option><option value="12">12월</option>
+        </select>
+        <button type="button" class="btn btn-amber btn-sm" id="pcTodayBtn">📍 오늘로 이동</button>
+        <div class="pc-legend">
+          <span><i style="background:#FFF200"></i>교체일</span>
+          <span><i style="background:#FFF8D9"></i>평균 90%</span>
+          <span><i style="background:#FFE7CF"></i>평균 도달</span>
+          <span><i style="background:#FFD9DC"></i>최대·기준 초과</span>
+        </div>
+      </div>
+      <div class="pc-wrap">
+        <table class="pc-table">
+          <colgroup>
+            <col style="width:40px"><col style="width:40px"><col style="width:84px"><col style="width:84px"><col style="width:100px">
+            <col style="width:104px"><col style="width:104px"><col style="width:104px">
+            <col style="width:104px"><col style="width:104px"><col style="width:112px">
+          </colgroup>
+          <thead id="pcThead"></thead>
+          <tbody id="pcTbody"></tbody>
+          <tfoot id="pcTfoot"></tfoot>
+        </table>
+      </div>
+    </div>
+    <div class="pc-modal" id="pcEvModal">
+      <div class="pc-modal-box">
+        <h4>교체일 / 메모 표시</h4>
+        <div class="sub" id="pcEvTitle"></div>
+        <label class="pc-opt"><input type="radio" name="pcEvType" value="r"><span><b>교체</b> (누적 0부터 다시 시작)<small>노란색으로 표시되고 이 날부터 새 부품으로 계산합니다.</small></span></label>
+        <label class="pc-opt"><input type="radio" name="pcEvType" value="n"><span><b>메모만 표시</b> (터닝 등)<small>노란색 + 메모만 남기고 누적은 이어서 계산합니다.</small></span></label>
+        <input type="text" id="pcEvNote" placeholder="메모 (예: 직영교체, 터닝, 교체(65 > 60))">
+        <div class="pc-modal-btns">
+          <button type="button" class="btn btn-danger btn-sm" id="pcEvDel" onclick="pcSaveEvent(true)" style="margin-right:auto;">표시 지우기</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="pcCloseEvent()">취소</button>
+          <button type="button" class="btn btn-amber btn-sm" onclick="pcSaveEvent(false)">저장</button>
         </div>
       </div>
     </div>
@@ -8332,6 +8485,7 @@ async function initFirebaseSync(){
     await migrateMiningNameMergeIfNeeded(fb);
     await seedConeLogIfNeeded(fb);
     await seedWinterIfNeeded(fb);
+    await seedPartCycleIfNeeded(fb);
     const sparePartsSnap = await fb.getDocs(fsSparePartsCol(fb));
     if(sparePartsSnap.empty){
       setSyncStatus("🔄 예비품 데이터 업로드 중...");
@@ -8389,6 +8543,16 @@ async function initFirebaseSync(){
         renderConeCfg(); renderConeChart();
       }
     }, err=> console.error("cone log sync error:", err));
+    fb.onSnapshot(fsPcCol(fb), (snap)=>{
+      const all = {};
+      snap.forEach(d=> all[d.id] = d.data());
+      if(!Object.keys(all).length) return;
+      appState.crushing.partCycle = all;
+      if(document.getElementById("view-parts").classList.contains("active")){
+        const editing = document.activeElement && document.activeElement.closest && document.activeElement.closest("#pcTbody, #pcThead, #pcCards");
+        if(editing){ pcRefreshValues(); } else renderParts();
+      }
+    }, err=> console.error("part cycle sync error:", err));
     fb.onSnapshot(fsWinterCol(fb), (snap)=>{
       const list = [];
       snap.forEach(d=> list.push({id:d.id, ...d.data()}));
@@ -8519,7 +8683,7 @@ async function revertHistory(historyId){
 }
 
 /* ============================= 로그인 / 인증 (가입 승인제) ============================= */
-const ADMIN_USERNAMES = ["byeongdodot"]; // 관리자 아이디 - 필요시 이 배열에 추가하세요
+const ADMIN_USERNAMES = ["bdpark7894"]; // 관리자 아이디 - 필요시 이 배열에 추가하세요
 
 function setAuthMode(mode){
   document.querySelectorAll(".auth-tab").forEach(b=> b.classList.toggle("active", b.dataset.mode===mode));
@@ -8693,6 +8857,11 @@ function applyProcessLabels(){
   set("analysisTitle", label + " 설비 종합 분석");
   set("footerText", "KCC글라스 가평공장 " + label + " 설비 관리 통합 시스템");
   document.querySelectorAll(".proc-btn[data-proc]").forEach(b=> b.classList.toggle("active", b.dataset.proc===currentProcess));
+  const partsTab = document.getElementById("tabParts");
+  if(partsTab){
+    partsTab.style.display = currentProcess==="crushing" ? "" : "none";
+    if(currentProcess!=="crushing" && partsTab.classList.contains("active")) switchTab("issues");
+  }
   const winterTab = document.getElementById("tabWinter");
   if(winterTab){
     winterTab.style.display = currentProcess==="crushing" ? "" : "none";
@@ -8741,6 +8910,7 @@ function switchTab(name){
   if(name==="issues") renderIssues();
   if(name==="cone") renderCone();
   if(name==="winter") renderWinter();
+  if(name==="parts") renderParts();
 }
 
 /* ============================= 현재 이슈 ============================= */
@@ -10575,6 +10745,406 @@ window.addEventListener("resize", ()=> document.querySelectorAll("#winterTbody t
 document.getElementById("winterResetBtn").addEventListener("click", winterReset);
 document.getElementById("winterFilter").addEventListener("change", function(){ winterFilter = this.value; renderWinter(); });
 
+
+/* ============================= 파쇄 부품 교환 주기표 (파쇄 전용, 연도별) ============================= */
+const PC_PARTS = [
+  {k:"c1",  g:"c1",  name:"멘틀,콘케이브", full:"1차콘 멘틀·콘케이브"},
+  {k:"c21", g:"c21", name:"멘틀,콘케이브", full:"2-1콘 멘틀·콘케이브"},
+  {k:"c22", g:"c22", name:"멘틀,콘케이브", full:"2-2콘 멘틀·콘케이브"},
+  {k:"jm",  g:"jaw", name:"유동죠",        full:"JAW 유동죠"},
+  {k:"jf",  g:"jaw", name:"고정죠",        full:"JAW 고정죠"},
+  {k:"sc",  g:"jaw", name:"스칼핑 스크린",  full:"스칼핑 스크린", showLast:true}
+];
+const PC_GROUPS = [
+  {g:"c1",  label:"1차콘",     model:"1680CSH", bg:"#FFF200", bd:"#C9BE00"},
+  {g:"c21", label:"2-1 콘",    model:"HPC300",  bg:"#00B0F0", bd:"#0089BC"},
+  {g:"c22", label:"2-2 콘",    model:"HPC500",  bg:"#9BCB00", bd:"#789E00"},
+  {g:"jaw", label:"JAW",       model:"",        bg:"#CCFFCC", bd:"#8FD08F"},
+  {g:"ssc", label:"스칼핑 S/C", model:"",        bg:"#C9B98F", bd:"#A3926A"}
+];
+/* 2026년 엑셀(파쇄 부품 교환 주기표) 원본 — 첫 실행 때 한 번만 Firestore에 올라감 */
+const PC_SEED_2026 = {
+  carry:{total:639289, c1:36939, c21:36939, c22:42511, jm:180000, jf:127021, sc:null, sd:0, wg:null, tp:null},
+  std:{c1:280000, c21:60000, c22:80000, jm:200000, jf:200000, sc:null, sd:null, wg:null, tp:null},
+  a:{
+    1:"3:1250,5:1865,6:3006,7:3074,8:3098,9:3042,10:3080,12:2594,13:2734,14:1787,15:2895,19:2535,20:2846,22:2520,23:1030,24:2880,26:2370,27:2868,28:3033,29:3067,30:3030,31:2547",
+    2:"2:3110,3:2995,4:3110,5:1039,6:2483,7:2854,9:2540,10:2966,11:3097,12:3133,14:3158,19:2797,20:1973,27:2600,28:2600",
+    3:"2:2201,3:2708,4:3198,5:3198,6:2688,7:2879,9:2404,10:2591,12:3077,13:3000,14:2765,16:2990,17:2925,18:2655,19:2535,20:3256,21:3343,24:2361,25:3266,27:2915,28:3467,30:3000,31:3000",
+    4:"1:3455,7:3437,8:3348,9:2673,10:3186,11:3336,13:3352,14:2870,15:3180,16:3370,17:3197,18:3467,21:2995,22:3556,23:3542,24:3460,25:3333,27:3460,28:2264,29:2339,30:2558",
+    5:"1:3870,2:3628,6:3757,7:2970,8:3710,14:3377,15:3377,16:3835,18:3310,19:2853,20:3920,25:3000,26:3000,30:3000",
+    6:"1:3164,2:2688,3:3500,4:1212,5:3332,6:3504,12:2733,13:1750,15:3138,16:3260,20:2794,22:812,23:2480,24:2755,25:1635,26:2680,27:2841,29:2925,30:3370",
+    7:"3:3450,6:3171,7:2814,31:1700",
+    8:"10:2695,11:330,17:2830,20:2600,21:2600,24:2600,25:2600,26:2600,27:2600,28:2600",
+    9:"4:1500,7:1440,9:2534,10:2718,11:2759,14:3232,15:3138,16:3402,21:2368,22:2373,23:2714,28:1383,29:1769",
+    10:"1:2087,2:2406,5:2933,6:2762",
+    11:"3:2869,4:2046,5:3098,6:3021,7:2987,8:2782,10:2767,11:3178,12:3147,13:3073,14:3108,15:1112,17:2945,18:2344,19:2494,20:2743,21:2872,24:2725,25:2856,26:2933"
+  },
+  p:{
+    11:"27:3030,28:2902,29:2793",
+    12:"1:2700,2:2700,3:2700,4:2700,6:2700,7:2700,8:2700,9:2700,10:2700,13:2700,14:2700,15:2700,16:2700,17:2700,20:2700,21:2700,22:2700,23:2700,24:2700,27:2700,28:2700,29:2700,30:2700,31:2700"
+  },
+  ev:[
+    ["c1","04-20","r"],
+    ["c21","01-11","r"],["c21","02-08","r"],["c21","03-11","r"],["c21","04-04","r","직영교체"],["c21","05-04","r"],["c21","06-10","r"],["c21","09-02","r"],
+    ["c22","01-18","r"],["c22","03-08","r"],["c22","04-20","r"],["c22","05-27","r"],["c22","09-02","r"],
+    ["jm","01-17","r"],["jm","05-13","r"],
+    ["jf","02-22","r"],["jf","05-28","r"],["jf","04-04","n","터닝"],
+    ["sc","01-18","r","교체(65 > 60)"]
+  ]
+};
+function pcPad(n){ return String(n).padStart(2,"0"); }
+function pcSeedYear(){
+  const S = PC_SEED_2026, days = {};
+  Object.entries(S.a).forEach(([m,str])=> str.split(",").forEach(x=>{ const [d,v] = x.split(":"); (days[pcPad(m)+"-"+pcPad(d)] ||= {}).a = +v; }));
+  Object.entries(S.p).forEach(([m,str])=> str.split(",").forEach(x=>{ const [d,v] = x.split(":"); (days[pcPad(m)+"-"+pcPad(d)] ||= {}).p = +v; }));
+  S.ev.forEach(([k,md,t,note])=>{ const d = (days[md] ||= {}); (d.ev ||= {})[k] = {t, note: note||""}; });
+  return {year:2026, carry:{...S.carry}, std:{...S.std}, days};
+}
+appState.crushing.partCycle = {"2026": pcSeedYear()};
+let pcYearSel = null, pcMonth = "all";
+/* 교체 시기 현황 카드에서 뺀 항목 (표에는 엑셀 양식대로 남김) */
+const PC_NO_CARD = ["sc"];
+
+function pcAll(){ return appState.crushing.partCycle || (appState.crushing.partCycle = {}); }
+function pcYears(){ return Object.keys(pcAll()).map(Number).filter(n=> !isNaN(n)).sort((a,b)=> a-b); }
+function pcYear(Y){ return pcAll()[String(Y)]; }
+function pcNum(v){
+  if(v===null || v===undefined || v==="") return null;
+  const n = parseFloat(String(v).replace(/,/g,""));
+  return isNaN(n) ? null : n;
+}
+function pcFmt(n){ return n===null || n===undefined ? "" : (n===0 ? "-" : Math.round(n).toLocaleString()); }
+function pcDates(Y){
+  const out = [];
+  for(let t = Date.UTC(Y,0,1); t <= Date.UTC(Y,11,31); t += 864e5){
+    const d = new Date(t);
+    out.push({md: pcPad(d.getUTCMonth()+1)+"-"+pcPad(d.getUTCDate()), m: d.getUTCMonth()+1, d: d.getUTCDate(), wd: d.getUTCDay()});
+  }
+  return out;
+}
+function pcToday(){ const t = new Date(); return {y:t.getFullYear(), md: pcPad(t.getMonth()+1)+"-"+pcPad(t.getDate())}; }
+/* 상태를 판단하는 기준일: 올해=오늘, 지난해=12/31, 미래 연도=없음 */
+function pcStatusDay(Y){ const t = pcToday(); return Y < t.y ? "12-31" : (Y === t.y ? t.md : null); }
+
+/* 하루하루 누적 계산 — 교체일(ev.t==="r")에 0으로 리셋, 그날 생산량부터 새 부품에 누적 */
+function pcCompute(Y){
+  const yd = pcYear(Y) || {carry:{}, std:{}, days:{}};
+  const carry = yd.carry || {}, days = yd.days || {};
+  const cur = {}, known = {}, cycles = [], lastRep = {}, repCount = {};
+  PC_PARTS.forEach(p=>{ const c = pcNum(carry[p.k]); known[p.k] = c!==null; cur[p.k] = c||0; repCount[p.k] = 0; });
+  let total = pcNum(carry.total)||0, sumA = 0, sumP = 0;
+  const sd = pcStatusDay(Y);
+  const rows = [];
+  let status = null;
+  pcDates(Y).forEach(dt=>{
+    const day = days[dt.md] || {};
+    const a = pcNum(day.a)||0;
+    sumA += a; sumP += pcNum(day.p)||0;
+    const vals = {};
+    PC_PARTS.forEach(p=>{
+      const ev = day.ev && day.ev[p.k];
+      if(ev && ev.t==="r"){
+        if(known[p.k]) cycles.push({k:p.k, life:cur[p.k], date:Y+"-"+dt.md});
+        cur[p.k] = 0; known[p.k] = true; lastRep[p.k] = Y+"-"+dt.md; repCount[p.k]++;
+      }
+      cur[p.k] += a; vals[p.k] = known[p.k] ? cur[p.k] : null;
+    });
+    total += a;
+    const show = (sd && dt.md <= sd) || pcNum(day.a)!==null;
+    const row = {...dt, day, a, total, vals, show};
+    rows.push(row);
+    if(sd && dt.md===sd) status = {vals:{...vals}, known:{...known}, md:sd};
+  });
+  const end = {total, vals:{}, known:{...known}};
+  PC_PARTS.forEach(p=> end.vals[p.k] = known[p.k] ? cur[p.k] : null);
+  return {rows, cycles, status, end, lastRep, repCount, sumA, sumP};
+}
+/* 모든 연도의 교체 시점 누적 생산량(=부품 수명) 통계 */
+function pcStats(){
+  const lives = {}; PC_PARTS.forEach(p=> lives[p.k] = []);
+  pcYears().forEach(Y=> pcCompute(Y).cycles.forEach(c=> lives[c.k].push(c.life)));
+  const out = {};
+  PC_PARTS.forEach(p=>{
+    const L = lives[p.k];
+    out[p.k] = L.length ? {n:L.length, max:Math.max(...L), min:Math.min(...L), avg:Math.round(L.reduce((s,x)=>s+x,0)/L.length)} : {n:0};
+  });
+  return out;
+}
+function pcStd(Y, k){ const yd = pcYear(Y); return yd && yd.std ? pcNum(yd.std[k]) : null; }
+/* 0 정상 · 1 평균 90% · 2 평균 도달 · 3 최대(또는 기준) 초과 · -1 판단 기준 없음 */
+function pcLevel(k, v, st, std){
+  const avg = st.n ? st.avg : std;
+  if(!avg) return -1;
+  const hi = Math.max(st.n ? st.max : 0, std||0) || avg;
+  if(v >= hi) return 3;
+  if(v >= avg) return 2;
+  if(v >= avg*0.9) return 1;
+  return 0;
+}
+const PC_LV = {
+  "-1":{cls:"lv-none", badge:"기준 없음", msg:"기준 수명을 입력하면 알림이 켜집니다"},
+  "0":{cls:"lv-ok",   badge:"정상",       msg:"정상 사용 중"},
+  "1":{cls:"lv-1",    badge:"교체 준비",   msg:"평균 수명의 90% — 슬슬 교체 준비하세요"},
+  "2":{cls:"lv-2",    badge:"평균 도달",   msg:"평균 수명 도달 — 교체 준비하세요"},
+  "3":{cls:"lv-3",    badge:"교체 시급",   msg:"최대 수명(기준) 초과 — 바로 교체 검토"}
+};
+
+/* Firestore: processes/crushing/partCycle/{연도} */
+function fsPcCol(fb){ return fb.collection(fb.db, "processes", "crushing", "partCycle"); }
+function fsPcDoc(fb, Y){ return fb.doc(fb.db, "processes", "crushing", "partCycle", String(Y)); }
+function pcSave(Y, patch){
+  const fb = window.__firebase; if(!fb) return;
+  fb.setDoc(fsPcDoc(fb, Y), {year:Y, ...patch}, {merge:true}).catch(err=> console.error("부품 교환 주기표 저장 실패:", err));
+}
+const PC_SEED_VERSION = 1;
+async function seedPartCycleIfNeeded(fb){
+  const metaRef = fb.doc(fb.db, "meta", "partcycle_seed");
+  const metaSnap = await fb.getDoc(metaRef);
+  if(metaSnap.exists() && (metaSnap.data().version||0) >= PC_SEED_VERSION) return false;
+  const snap = await fb.getDoc(fsPcDoc(fb, 2026));
+  if(!snap.exists()) await fb.setDoc(fsPcDoc(fb, 2026), pcSeedYear());
+  await fb.setDoc(metaRef, {version: PC_SEED_VERSION});
+  return true;
+}
+
+/* ---------- 화면 ---------- */
+function renderParts(){
+  if(!document.getElementById("view-parts").classList.contains("active")) return;
+  const years = pcYears();
+  if(!years.length){ pcAll()[String(pcToday().y)] = {year:pcToday().y, carry:{}, std:{}, days:{}}; return renderParts(); }
+  if(pcYearSel===null || !years.includes(pcYearSel)) pcYearSel = years.includes(pcToday().y) ? pcToday().y : years[years.length-1];
+  document.getElementById("pcYearSel").innerHTML = years.map(y=> `<option value="${y}" ${y===pcYearSel?"selected":""}>${y}년</option>`).join("");
+  document.getElementById("pcMonthSel").value = pcMonth;
+  pcRenderTable();
+  pcRenderCards();
+}
+function pcPartCell(Y, row, p){
+  return `<td class="pc-v" data-k="${p.k}" data-md="${row.md}" onclick="pcOpenEvent('${p.k}','${row.md}')" title="눌러서 교체일/메모 표시"></td>`;
+}
+function pcRenderTable(){
+  const Y = pcYearSel, yd = pcYear(Y), st = pcStats();
+  const G = g=> PC_GROUPS.find(x=> x.g===g);
+  const std = k=> pcStd(Y,k);
+  const br = k=> std(k) ? std(k).toLocaleString() : "-";
+  const grpHead = g=>{
+    const x = G(g);
+    let label = x.label;
+    if(g==="jaw") label += ` [유동 : ${br("jm")} / 고정 : ${br("jf")}]`;
+    else if(g!=="ssc") label += ` [${br(g)}]`;
+    const span = g==="jaw" ? 3 : 1;
+    return `<th colspan="${span}" class="pc-gh" style="background:${x.bg};border-color:${x.bd};">${label}${x.model?`<span class="pc-model">${x.model}</span>`:""}</th>`;
+  };
+  const C = pcCompute(Y);
+  const subHead = p=>{
+    const x = G(p.g);
+    const last = p.showLast ? `<span class="pc-last">마지막 교체 ${C.lastRep[p.k] ? C.lastRep[p.k].slice(2).replace(/-/g,".") : "-"}</span>` : "";
+    return `<th class="pc-sh" style="background:${x.bg};border-color:${x.bd};">${p.name}${last}</th>` + (p.set ? `<th class="pc-sh" style="background:${x.bg};border-color:${x.bd};">셋팅</th>` : "");
+  };
+  const statRow = (label, f, cls)=> `<tr class="pc-stat ${cls||""}"><th colspan="5" class="pc-lbl">${label}</th>` +
+    PC_PARTS.map(p=> `<td class="pc-num">${st[p.k].n ? st[p.k][f].toLocaleString() : ""}</td>` + (p.set ? `<td></td>` : "")).join("") + `</tr>`;
+  const carry = yd.carry || {};
+  const cIn = (k)=> `<input class="pc-in" inputmode="numeric" value="${pcNum(carry[k])===null ? "" : pcNum(carry[k]).toLocaleString()}" placeholder="—" onchange="pcSetCarry('${k}',this)">`;
+  document.getElementById("pcThead").innerHTML =
+    `<tr><th rowspan="2" colspan="2" class="pc-date-h">날 짜</th><th colspan="3" class="pc-gh pc-prod">생산 실적</th>${["c1","c21","c22","jaw"].map(grpHead).join("")}</tr>` +
+    `<tr><th class="pc-sh pc-edit-h">계획<span class="pc-edit-chip">✏️ 입력</span></th><th class="pc-sh pc-edit-h">실적<span class="pc-edit-chip">✏️ 입력</span></th><th class="pc-sh pc-prod">누 계</th>${PC_PARTS.map(subHead).join("")}</tr>` +
+    statRow(`최대 <span class="pc-hint">교체 시점 누적</span>`, "max") + statRow("최소", "min") + statRow(`평균 <span class="pc-hint">← 이 값에 가까워지면 교체 준비</span>`, "avg", "pc-avg") +
+    `<tr class="pc-carry"><th colspan="2" class="pc-lbl" title="전년도에서 넘어온 시작 누적값"></th><td class="pc-cl">계획</td><td class="pc-cl">실적</td><td>${cIn("total")}</td>` +
+    PC_PARTS.map(p=> `<td>${cIn(p.k)}</td>` + (p.set ? `<td></td>` : "")).join("") + `</tr>`;
+
+  const t = pcToday();
+  let rows = C.rows;
+  if(pcMonth!=="all") rows = rows.filter(r=> r.m===+pcMonth);
+  const monthLen = {}; rows.forEach(r=> monthLen[r.m] = (monthLen[r.m]||0)+1);
+  let lastM = null;
+  const nIn = (md, f, v)=> `<input class="pc-in" inputmode="numeric" value="${pcNum(v)===null ? "" : pcNum(v).toLocaleString()}" placeholder="입력" onchange="pcSetDay('${md}','${f}',this)">`;
+  document.getElementById("pcTbody").innerHTML = rows.map(r=>{
+    const first = r.m!==lastM; lastM = r.m;
+    const isToday = Y===t.y && r.md===t.md;
+    let h = `<tr data-md="${r.md}" class="${first?"pc-mstart":""} ${isToday?"pc-today":""}">`;
+    if(first) h += `<td rowspan="${monthLen[r.m]}" class="pc-month">${r.m}</td>`;
+    h += `<td class="pc-day ${r.wd===0?"sun":r.wd===6?"sat":""}">${r.d}</td>
+      <td class="pc-edit">${nIn(r.md,"p",r.day.p)}</td><td class="pc-edit">${nIn(r.md,"a",r.day.a)}</td><td class="pc-tot" data-md="${r.md}"></td>`;
+    PC_PARTS.forEach(p=>{
+      h += pcPartCell(Y, r, p);
+      if(p.set) h += `<td><input class="pc-in pc-set" value="${escapeAttr(r.day[p.set]||"")}" onchange="pcSetDay('${r.md}','${p.set}',this,true)"></td>`;
+    });
+    return h + `</tr>`;
+  }).join("");
+  const foot = `<tr><th colspan="2" class="pc-lbl">계</th><td class="pc-num" id="pcSumP"></td><td class="pc-num" id="pcSumA"></td><td></td>` +
+    PC_PARTS.map(p=> `<td class="pc-num pc-rep" id="pcRep-${p.k}"></td>` + (p.set ? `<td></td>` : "")).join("") + `</tr>`;
+  document.getElementById("pcTfoot").innerHTML = foot;
+  pcRefreshValues(C, st);
+}
+/* 입력칸은 그대로 두고 계산값·색만 갱신 (입력 중 커서 유지) */
+function pcRefreshValues(C, st){
+  const Y = pcYearSel;
+  C = C || pcCompute(Y); st = st || pcStats();
+  const byMd = {}; C.rows.forEach(r=> byMd[r.md] = r);
+  document.querySelectorAll("#pcTbody td.pc-tot").forEach(td=>{ const r = byMd[td.dataset.md]; td.textContent = r && r.show ? pcFmt(r.total) : ""; });
+  document.querySelectorAll("#pcTbody td.pc-v").forEach(td=>{
+    const r = byMd[td.dataset.md], k = td.dataset.k; if(!r) return;
+    const ev = r.day.ev && r.day.ev[k];
+    td.className = "pc-v";
+    td.title = "눌러서 교체일/메모 표시";
+    let html = "";
+    if(r.show && r.vals[k]!==null){
+      const v = r.vals[k];
+      const lv = pcLevel(k, v, st[k], pcStd(Y,k));
+      if(lv>=1) td.classList.add("t"+lv);
+      html = pcFmt(v);
+    }
+    if(ev && (ev.t==="r" || ev.t==="n")){
+      td.classList.add("ev");
+      const tag = ev.t==="r" ? `<span class="pc-tag">교체</span>` : "";
+      const note = ev.note ? `<span class="pc-note">${escapeHtml(ev.note)}</span>` : "";
+      html = `<span class="pc-evline">${tag}${note}</span><span>${html}</span>`;
+      td.title = (ev.t==="r" ? "교체일" : "메모") + (ev.note ? " · " + ev.note : "");
+    }
+    td.innerHTML = html;
+  });
+  const s = (id, v)=>{ const e = document.getElementById(id); if(e) e.textContent = v; };
+  s("pcSumP", C.sumP ? C.sumP.toLocaleString() : "");
+  s("pcSumA", C.sumA ? C.sumA.toLocaleString() : "");
+  PC_PARTS.forEach(p=> s("pcRep-"+p.k, C.repCount[p.k] ? `교체 ${C.repCount[p.k]}회` : ""));
+}
+function pcRenderCards(){
+  const Y = pcYearSel, C = pcCompute(Y), st = pcStats();
+  const base = C.status || (pcStatusDay(Y)===null ? null : C.end);
+  const box = document.getElementById("pcCards"), alertBox = document.getElementById("pcAlert");
+  if(!base){
+    box.innerHTML = ""; alertBox.innerHTML = `<div class="pc-alert info">${Y}년은 아직 시작 전입니다. 계획·전년사용계를 미리 입력해 둘 수 있습니다.</div>`;
+    return;
+  }
+  // 최근 30일 평균 일생산량 (쉬는 날 포함) → 예상 도달일
+  const sd = pcStatusDay(Y);
+  const idx = C.rows.findIndex(r=> r.md===sd);
+  const win = C.rows.slice(Math.max(0, idx-29), idx+1);
+  const rate = win.length ? win.reduce((s,r)=> s+r.a, 0) / win.length : 0;
+  const warn = [];
+  box.innerHTML = PC_PARTS.filter(p=> !PC_NO_CARD.includes(p.k)).map(p=>{
+    const v = base.vals[p.k], s = st[p.k], std = pcStd(Y,p.k);
+    if(v===null){
+      return `<div class="pc-card lv-none">
+        <div class="pc-c-top"><span class="pc-c-name"><i style="background:${PC_GROUPS.find(g=>g.g===p.g).bg}"></i>${p.full}</span><span class="pc-badge lv-none">미추적</span></div>
+        <div class="pc-c-val" style="color:#C7C7CC">—</div>
+        <div class="pc-c-sub">표 맨 위 <b>전년사용계</b>에 시작 누적값을 넣거나, 교체한 날을 표시하면 그때부터 계산됩니다.</div>
+        <label class="pc-c-std">기준 수명(t)<input inputmode="numeric" value="${std ? std.toLocaleString() : ""}" placeholder="예: 200,000" onchange="pcSetStd('${p.k}',this)"></label>
+      </div>`;
+    }
+    const lv = pcLevel(p.k, v, s, std), L = PC_LV[lv];
+    const target = s.n ? s.avg : std;
+    const pct = target ? Math.min(100, Math.round(v/target*100)) : 0;
+    if(lv>=1) warn.push({p, lv, v});
+    let eta = "";
+    if(target && v < target && rate > 0) eta = `평균까지 ${(target-v).toLocaleString()}t · 약 ${Math.ceil((target-v)/rate)}일`;
+    else if(target && v >= target) eta = `평균보다 ${(v-target).toLocaleString()}t 더 사용`;
+    const unknown = "";
+    return `<div class="pc-card ${L.cls}">
+      <div class="pc-c-top"><span class="pc-c-name"><i style="background:${PC_GROUPS.find(g=>g.g===p.g).bg}"></i>${p.full}</span><span class="pc-badge ${L.cls}">${L.badge}</span></div>
+      <div class="pc-c-val">${v.toLocaleString()}<small> t</small></div>
+      <div class="pc-bar"><i style="width:${pct}%"></i></div>
+      <div class="pc-c-msg">${L.msg}</div>
+      <div class="pc-c-sub">${s.n ? `평균 수명 <b>${s.avg.toLocaleString()}</b>t (교체 ${s.n}회 기준)` : "교체 기록 없음"}${eta ? ` · ${eta}` : ""}</div>
+      <div class="pc-c-sub">최근 교체 ${C.lastRep[p.k] || "-"}</div>
+      ${unknown}
+      <label class="pc-c-std">기준 수명(t)<input inputmode="numeric" value="${std ? std.toLocaleString() : ""}" placeholder="예: 200,000" onchange="pcSetStd('${p.k}',this)"></label>
+    </div>`;
+  }).join("");
+  const asOf = Y===pcToday().y ? "오늘" : `${Y}년 말`;
+  warn.sort((a,b)=> b.lv-a.lv);
+  alertBox.innerHTML = warn.length
+    ? `<div class="pc-alert"><b>🔔 교체 준비 알림 (${asOf} 기준)</b><div class="pc-alert-list">${warn.map(w=> `<span class="pc-badge ${PC_LV[w.lv].cls}">${w.p.full} · ${w.v.toLocaleString()}t · ${PC_LV[w.lv].badge}</span>`).join("")}</div></div>`
+    : `<div class="pc-alert ok">✅ ${asOf} 기준 교체 준비가 필요한 부품이 없습니다.</div>`;
+  document.getElementById("pcRateHint").textContent = rate ? `최근 30일 평균 ${Math.round(rate).toLocaleString()} t/일 (쉬는 날 포함)` : "";
+}
+
+/* ---------- 입력/저장 ---------- */
+function pcSetDay(md, f, el, isText){
+  const Y = pcYearSel, yd = pcYear(Y);
+  const v = isText ? (el.value.trim() || null) : pcNum(el.value);
+  if(!isText && el.value.trim()!=="" && v===null){ el.value = ""; alert("숫자만 입력해 주세요."); return; }
+  if(!isText) el.value = v===null ? "" : v.toLocaleString();
+  ((yd.days ||= {})[md] ||= {})[f] = v;
+  pcSave(Y, {days:{[md]:{[f]: v}}});
+  pcRefreshValues(); pcRenderCards();
+}
+function pcSetCarry(k, el){
+  const Y = pcYearSel, yd = pcYear(Y);
+  const v = pcNum(el.value);
+  el.value = v===null ? "" : v.toLocaleString();
+  (yd.carry ||= {})[k] = v;
+  pcSave(Y, {carry:{[k]: v}});
+  pcRenderTable(); pcRenderCards();
+}
+function pcSetStd(k, el){
+  const Y = pcYearSel, yd = pcYear(Y);
+  const v = pcNum(el.value);
+  (yd.std ||= {})[k] = v;
+  pcSave(Y, {std:{[k]: v}});
+  pcRenderTable(); pcRenderCards();
+}
+function pcAddYear(){
+  const years = pcYears();
+  const last = years[years.length-1];
+  const Y = last ? last+1 : pcToday().y;
+  if(!confirm(`${Y}년 시트를 새로 만들까요?\n\n· 전년사용계는 ${last ? last+"년 12/31 누적값" : "빈 값"}으로 자동 입력됩니다.\n· 기준 수명은 그대로 이어집니다.`)) return;
+  const carry = {}, std = {};
+  if(last){
+    const E = pcCompute(last).end, prev = pcYear(last);
+    carry.total = E.total;
+    PC_PARTS.forEach(p=>{ carry[p.k] = E.known[p.k] ? E.vals[p.k] : null; std[p.k] = pcNum((prev.std||{})[p.k]); });
+  }
+  const doc = {year:Y, carry, std, days:{}};
+  pcAll()[String(Y)] = doc;
+  const fb = window.__firebase;
+  if(fb) fb.setDoc(fsPcDoc(fb, Y), doc).catch(err=> console.error("연도 생성 실패:", err));
+  pcYearSel = Y; pcMonth = "all";
+  renderParts();
+}
+function pcGoToday(){
+  const t = pcToday();
+  if(pcYears().includes(t.y) && pcYearSel!==t.y){ pcYearSel = t.y; }
+  if(pcMonth!=="all" && +pcMonth!==+t.md.slice(0,2)) pcMonth = "all";
+  renderParts();
+  const tr = document.querySelector(`#pcTbody tr[data-md="${t.md}"]`);
+  if(tr){ tr.scrollIntoView({behavior:"smooth", block:"center"}); tr.classList.remove("gs-flash"); void tr.offsetWidth; tr.classList.add("gs-flash"); }
+}
+
+/* ---------- 교체일 / 메모 지정 ---------- */
+let pcEvTarget = null;
+function pcOpenEvent(k, md){
+  const Y = pcYearSel, yd = pcYear(Y);
+  const ev = ((yd.days||{})[md]||{}).ev?.[k] || null;
+  pcEvTarget = {k, md};
+  const p = PC_PARTS.find(x=> x.k===k);
+  document.getElementById("pcEvTitle").textContent = `${Y}-${md} · ${p.full}`;
+  document.querySelectorAll('#pcEvModal input[name="pcEvType"]').forEach(r=> r.checked = r.value === (ev ? ev.t : "r"));
+  document.getElementById("pcEvNote").value = ev && ev.note ? ev.note : "";
+  document.getElementById("pcEvDel").style.display = ev ? "" : "none";
+  document.getElementById("pcEvModal").classList.add("show");
+}
+function pcCloseEvent(){ document.getElementById("pcEvModal").classList.remove("show"); pcEvTarget = null; }
+function pcSaveEvent(remove){
+  if(!pcEvTarget) return;
+  const {k, md} = pcEvTarget, Y = pcYearSel, yd = pcYear(Y);
+  const day = ((yd.days ||= {})[md] ||= {});
+  let val = null;
+  if(!remove){
+    const t = (document.querySelector('#pcEvModal input[name="pcEvType"]:checked')||{}).value || "r";
+    val = {t, note: document.getElementById("pcEvNote").value.trim()};
+  }
+  (day.ev ||= {})[k] = val;
+  pcSave(Y, {days:{[md]:{ev:{[k]: val}}}});
+  pcCloseEvent();
+  pcRenderTable(); pcRenderCards();
+}
+document.getElementById("pcYearSel").addEventListener("change", function(){ pcYearSel = +this.value; renderParts(); });
+document.getElementById("pcMonthSel").addEventListener("change", function(){ pcMonth = this.value; pcRenderTable(); });
+document.getElementById("pcAddYearBtn").addEventListener("click", pcAddYear);
+document.getElementById("pcTodayBtn").addEventListener("click", pcGoToday);
+document.getElementById("pcEvModal").addEventListener("click", e=>{ if(e.target.id==="pcEvModal") pcCloseEvent(); });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape" && document.getElementById("pcEvModal").classList.contains("show")) pcCloseEvent(); });
+
 /* ============================= 통합 검색 ============================= */
 const GS_EXTRA_SYNONYMS = [
   ["모터","motor","전동기"], ["교체","교환"], ["인버터","inverter","vfd"],
@@ -11224,6 +11794,7 @@ document.getElementById("fileImport").addEventListener("change", function(){
         if(!Array.isArray(appState.crushing.coneLog)) appState.crushing.coneLog = [];
         if(!appState.crushing.coneCfg) appState.crushing.coneCfg = deepClone(CONE_CFG_DEFAULT);
         if(!Array.isArray(appState.crushing.winterList)) appState.crushing.winterList = winterSeedRows();
+        if(!appState.crushing.partCycle || typeof appState.crushing.partCycle!=="object") appState.crushing.partCycle = {"2026": pcSeedYear()};
       } else if(data.equipment){
         // 구버전 포맷: 현재 보고 있는 공정에만 반영
         appState[currentProcess] = data;
@@ -11261,6 +11832,7 @@ function renderAll(rebuildAnalysis){
   }
   renderCone();
   renderWinter();
+  renderParts();
 }
 renderAll(false);
 applyProcessLabels();
