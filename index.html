@@ -8201,6 +8201,64 @@ async function migrateMiningNameMergeIfNeeded(fb){
   return true;
 }
 
+/* 채광 장비 이름 정리 2차 (2026-11-26): 같은 장비 합치기 + 정식 이름으로 변경
+   [합칠(또는 바꿀) 기존 이름들, 새 이름]. 같은 날짜·같은 내용 이력은 1건만 남김 */
+const MINING_RENAME2_VERSION = 1;
+function fsMiningRename2MetaDoc(fb){ return fb.doc(fb.db, "meta", "mining_rename_2"); }
+const MINING_RENAME2 = [
+  [["CAT345","345D"], "CAT345D(굴삭기)"],
+  [["520","HX520"], "HX520(굴삭기)"],
+  [["520LC"], "520LC(굴삭기)"],
+  [["700LC","770"], "HL770(로더)"],
+  [["800LC","DX800","DX860"], "DX800(굴삭기)"],
+  [["966G"], "CAT966G(로더)"],
+  [["970","970A"], "HL970A(로더)"],
+  [["980H"], "CAT980H(로더)"],
+  [["마이티(살수)","마이티(살수차)"], "마이티 살수차(3.5ton)"],
+  [["소방차"], "마이티 소방차(15ton)"],
+  [["CM470"], "CM470 드릴(천공기)"],
+  [["LM470"], "LM470 드릴(천공기)"],
+  [["M/T 2007"], "M/T 2007(마인트럭 덤프)"],
+  [["M/T 2998"], "M/T 2998(마인트럭 덤프)"]
+];
+async function migrateMiningRename2IfNeeded(fb){
+  const metaSnap = await fb.getDoc(fsMiningRename2MetaDoc(fb));
+  if(metaSnap.exists() && (metaSnap.data().version||0) >= MINING_RENAME2_VERSION) return false;
+  const eqSnap = await fb.getDocs(fsEquipCol(fb, "mining"));
+  const all = []; eqSnap.forEach(d=> all.push(d));
+  const norm = s=> String(s||"").replace(/\s+/g," ").trim();
+  const batch = fb.writeBatch(fb.db);
+  let ops = 0;
+  MINING_RENAME2.forEach(([olds, newName])=>{
+    const keys = new Set([...olds, newName].map(eqNameKey));
+    const docs = all.filter(d=> keys.has(eqNameKey(d.data().name)));
+    if(!docs.length) return;
+    // 이미 새 이름인 것 → 보수 이력이 많은 것 → 앞 순서 순으로 기준 설비 선택
+    docs.sort((a,b)=> (eqNameKey(b.data().name)===eqNameKey(newName)) - (eqNameKey(a.data().name)===eqNameKey(newName))
+      || ((b.data().repairs||[]).length - (a.data().repairs||[]).length) || ((a.data().order||0)-(b.data().order||0)));
+    const target = docs[0], t = target.data();
+    const repairs = [...(t.repairs||[])];
+    const ids = new Set(repairs.map(r=> r.id));
+    docs.slice(1).forEach(d=>{
+      (d.data().repairs||[]).forEach(r=>{
+        if(repairs.some(x=> x.date===r.date && norm(x.content)===norm(r.content))) return;
+        let id = r.id || uid("rp");
+        while(ids.has(id)) id = id + "_m";
+        ids.add(id);
+        repairs.push({...r, id});
+      });
+    });
+    repairs.sort((a,b)=> String(a.date||"").localeCompare(String(b.date||"")));
+    const specs = [t.spec, ...docs.slice(1).map(d=> d.data().spec)].filter(x=> x && String(x).trim());
+    batch.set(fsEquipDoc(fb, "mining", target.id), {name:newName, repairs, spec:[...new Set(specs)].join("\n")}, {merge:true});
+    docs.slice(1).forEach(d=> batch.delete(fsEquipDoc(fb, "mining", d.id)));
+    ops++;
+  });
+  if(ops) await batch.commit();
+  await fb.setDoc(fsMiningRename2MetaDoc(fb), {version: MINING_RENAME2_VERSION});
+  return true;
+}
+
 /* 설비명 비교용: 띄어쓰기·대소문자·괄호 앞뒤 공백 차이를 무시 */
 function eqNameKey(s){ return String(s||"").replace(/\s+/g,"").toLowerCase(); }
 
@@ -8483,6 +8541,7 @@ async function initFirebaseSync(){
     await migrateMiningEquipmentIfNeeded(fb);
     await migrateMiningJulAugIfNeeded(fb);
     await migrateMiningNameMergeIfNeeded(fb);
+    await migrateMiningRename2IfNeeded(fb);
     await seedConeLogIfNeeded(fb);
     await seedWinterIfNeeded(fb);
     await seedPartCycleIfNeeded(fb);
@@ -8683,7 +8742,7 @@ async function revertHistory(historyId){
 }
 
 /* ============================= 로그인 / 인증 (가입 승인제) ============================= */
-const ADMIN_USERNAMES = ["bdpark7894"]; // 관리자 아이디 - 필요시 이 배열에 추가하세요
+const ADMIN_USERNAMES = ["byeongdodot"]; // 관리자 아이디 - 필요시 이 배열에 추가하세요
 
 function setAuthMode(mode){
   document.querySelectorAll(".auth-tab").forEach(b=> b.classList.toggle("active", b.dataset.mode===mode));
