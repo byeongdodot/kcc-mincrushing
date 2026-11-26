@@ -1113,7 +1113,7 @@ select.color-pick{padding:6px;}
       <div class="pc-cards" id="pcCards"></div>
     </div>
     <div class="panel">
-      <div class="panel-head"><h3>교환 주기표</h3><span class="hint">최대·최소·평균 = 지금까지 교체했을 때의 누적 생산량(부품 수명)</span></div>
+      <div class="panel-head"><h3>교환 주기표</h3><span class="hint">최대·최소 = 선택한 연도의 해당 열 값 · 평균 = 교체했을 때 누적 생산량의 평균(부품 수명)</span></div>
       <div class="pc-toolbar">
         <select id="pcYearSel"></select>
         <button type="button" class="btn btn-ghost btn-sm" id="pcAddYearBtn">＋ 새 연도</button>
@@ -10999,14 +10999,23 @@ function pcRenderTable(){
     const last = p.showLast ? `<span class="pc-last">마지막 교체 ${C.lastRep[p.k] ? C.lastRep[p.k].slice(2).replace(/-/g,".") : "-"}</span>` : "";
     return `<th class="pc-sh" style="background:${x.bg};border-color:${x.bd};">${p.name}${last}</th>` + (p.set ? `<th class="pc-sh" style="background:${x.bg};border-color:${x.bd};">셋팅</th>` : "");
   };
+  /* 최대·최소: 이 연도 표에 나온 해당 열의 값 중 최대/최소 (교체일 등 0은 제외) */
+  const colStat = {};
+  PC_PARTS.forEach(p=>{
+    const vs = C.rows.filter(r=> r.show && r.vals[p.k]!==null && r.vals[p.k]>0).map(r=> r.vals[p.k]);
+    colStat[p.k] = vs.length ? {max:Math.max(...vs), min:Math.min(...vs)} : null;
+  });
   const statRow = (label, f, cls)=> `<tr class="pc-stat ${cls||""}"><th colspan="5" class="pc-lbl">${label}</th>` +
-    PC_PARTS.map(p=> `<td class="pc-num">${st[p.k].n ? st[p.k][f].toLocaleString() : ""}</td>` + (p.set ? `<td></td>` : "")).join("") + `</tr>`;
+    PC_PARTS.map(p=>{
+      const v = f==="avg" ? (st[p.k].n ? st[p.k].avg : null) : (colStat[p.k] ? colStat[p.k][f] : null);
+      return `<td class="pc-num">${v===null ? "" : v.toLocaleString()}</td>`;
+    }).join("") + `</tr>`;
   const carry = yd.carry || {};
   const cIn = (k)=> `<input class="pc-in" inputmode="numeric" value="${pcNum(carry[k])===null ? "" : pcNum(carry[k]).toLocaleString()}" placeholder="—" onchange="pcSetCarry('${k}',this)">`;
   document.getElementById("pcThead").innerHTML =
     `<tr><th rowspan="2" colspan="2" class="pc-date-h">날 짜</th><th colspan="3" class="pc-gh pc-prod">생산 실적</th>${["c1","c21","c22","jaw"].map(grpHead).join("")}</tr>` +
     `<tr><th class="pc-sh pc-edit-h">계획<span class="pc-edit-chip">✏️ 입력</span></th><th class="pc-sh pc-edit-h">실적<span class="pc-edit-chip">✏️ 입력</span></th><th class="pc-sh pc-prod">누 계</th>${PC_PARTS.map(subHead).join("")}</tr>` +
-    statRow(`최대 <span class="pc-hint">교체 시점 누적</span>`, "max") + statRow("최소", "min") + statRow(`평균 <span class="pc-hint">← 이 값에 가까워지면 교체 준비</span>`, "avg", "pc-avg") +
+    statRow("최대", "max") + statRow("최소", "min") + statRow(`평균 <span class="pc-hint">교체 시점 누적 평균 · 이 값에 가까워지면 교체 준비</span>`, "avg", "pc-avg") +
     `<tr class="pc-carry"><th colspan="2" class="pc-lbl" title="전년도에서 넘어온 시작 누적값"></th><td class="pc-cl">계획</td><td class="pc-cl">실적</td><td>${cIn("total")}</td>` +
     PC_PARTS.map(p=> `<td>${cIn(p.k)}</td>` + (p.set ? `<td></td>` : "")).join("") + `</tr>`;
 
