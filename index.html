@@ -380,6 +380,14 @@ body.w-drag-active, body.w-drag-active *{cursor:grabbing !important;user-select:
 .w-ops button:disabled{opacity:.3;cursor:default;}
 .w-ops button.del{background:var(--red-bg);color:var(--red);}
 .w-ops button.today{width:auto;padding:0 8px;font-size:11.5px;background:var(--green-bg);color:var(--green);font-weight:600;}
+/* 설비 관리: 검색·정렬 */
+.eq-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;}
+.eq-search{flex:1;min-width:200px;display:flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:10px;padding:0 10px;background:#fff;}
+.eq-search:focus-within{border-color:var(--amber);box-shadow:0 0 0 3px rgba(0,113,227,.12);}
+.eq-search input{flex:1;min-width:0;border:none !important;box-shadow:none !important;padding:8px 0;font-size:13.5px;background:transparent;outline:none;}
+#eqSort{padding:8px 10px;font-size:13px;}
+.eq-count{font-size:12.5px;color:var(--sub);white-space:nowrap;}
+mark.eq-hit{background:#FFF0A8;border-radius:3px;padding:0 1px;}
 /* 파쇄 부품 교환 주기표 */
 .pc-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;}
 .pc-toolbar select{padding:6px 8px;font-size:13px;}
@@ -874,6 +882,16 @@ select.color-pick{padding:6px;}
       </form>
     </div>
     <div class="panel">
+      <div class="eq-toolbar">
+        <div class="eq-search"><span>🔍</span><input type="search" id="eqSearch" placeholder="설비명·사양 검색 (예: 직투, B/C, 30HP)" autocomplete="off"></div>
+        <select id="eqSort" title="정렬 기준">
+          <option value="name">가나다순 (한글 → 영문 → 숫자)</option>
+          <option value="nameDesc">가나다 역순</option>
+          <option value="order">등록순</option>
+          <option value="repairs">보수건수 많은 순</option>
+        </select>
+        <span class="eq-count" id="eqCount"></span>
+      </div>
       <table>
         <thead><tr><th style="width:26px"></th><th>설비명</th><th>사양</th><th style="width:70px">보수건수</th><th style="width:70px">삭제</th></tr></thead>
         <tbody id="eqTableBody"></tbody>
@@ -9523,13 +9541,42 @@ document.getElementById("eqAddForm").addEventListener("submit", function(ev){
   this.reset();
   renderAll(false);
 });
+/* 정렬: 한글(가나다) → 영문(abc) → 숫자·기호 순 */
+let eqSortMode = "name", eqQuery = "";
+try{ eqSortMode = localStorage.getItem("eqSortMode") || "name"; }catch(e){}
+function eqNameGroup(name){
+  const c = String(name||"").trim().charAt(0);
+  if(/[가-힣ㄱ-ㅎ]/.test(c)) return 0;
+  if(/[A-Za-z]/.test(c)) return 1;
+  return 2;
+}
+const eqCollator = new Intl.Collator("ko", {numeric:true, sensitivity:"base"});
+function eqSorted(list){
+  const arr = [...list];
+  if(eqSortMode==="order") return arr.sort((a,b)=> (a.order||0)-(b.order||0));
+  if(eqSortMode==="repairs") return arr.sort((a,b)=> (b.repairs||[]).length-(a.repairs||[]).length || eqCollator.compare(a.name||"", b.name||""));
+  const cmp = (a,b)=> (eqNameGroup(a.name)-eqNameGroup(b.name)) || eqCollator.compare(String(a.name||"").trim(), String(b.name||"").trim());
+  arr.sort(cmp);
+  return eqSortMode==="nameDesc" ? arr.reverse() : arr;
+}
 function renderEquipmentTable(){
   const tbody = document.getElementById("eqTableBody");
+  const sortSel = document.getElementById("eqSort");
+  if(sortSel && sortSel.value!==eqSortMode) sortSel.value = eqSortMode;
+  const countEl = document.getElementById("eqCount");
   if(state.equipment.length===0){
     tbody.innerHTML = `<tr class="empty-row"><td colspan="5">등록된 설비가 없습니다.</td></tr>`;
+    if(countEl) countEl.textContent = "";
     return;
   }
-  tbody.innerHTML = state.equipment.map(eq=>`
+  const q = eqNameKey(eqQuery);
+  const list = eqSorted(state.equipment).filter(eq=> !q || eqNameKey(eq.name).includes(q) || eqNameKey(eq.spec).includes(q));
+  if(countEl) countEl.textContent = q ? `${list.length} / 전체 ${state.equipment.length}개` : `전체 ${state.equipment.length}개`;
+  if(!list.length){
+    tbody.innerHTML = `<tr class="empty-row"><td colspan="5">"${escapeHtml(eqQuery)}"에 해당하는 설비가 없습니다.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = list.map(eq=>`
     <tr>
       <td><span class="swatch" style="display:inline-block;width:12px;height:12px;border-radius:3px;background:${eq.color}"></span></td>
       <td><input type="text" value="${escapeAttr(eq.name)}" onchange="updateEquipField('${eq.id}','name',this.value)"></td>
@@ -9538,6 +9585,12 @@ function renderEquipmentTable(){
       <td><button class="btn btn-danger btn-sm" onclick="deleteEquip('${eq.id}')">삭제</button></td>
     </tr>`).join("");
 }
+document.getElementById("eqSearch").addEventListener("input", function(){ eqQuery = this.value; renderEquipmentTable(); });
+document.getElementById("eqSort").addEventListener("change", function(){
+  eqSortMode = this.value;
+  try{ localStorage.setItem("eqSortMode", eqSortMode); }catch(e){}
+  renderEquipmentTable();
+});
 function deleteEquip(id){
   if(!confirm("이 설비의 보수 이력이 모두 삭제됩니다. 계속할까요?")) return;
   const eq = equipById(id);
